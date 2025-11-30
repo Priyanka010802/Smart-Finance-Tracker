@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Open+Sans&display=swap');
+
+/* Basic reset */
+body {
+  margin: 0;
+  height: 100vh;
+  background-image: url('https://media.istockphoto.com/id/1337181124/photo/financial-graph-and-technology-element-on-mobile-phone-3d-rendering.jpg?s=2048x2048&w=is&k=20&c=GPMuAMgMwdlFOYn3HvdIf7vojfoPPgxTs-FENnywFLc=');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+  font-family: 'Open Sans', sans-serif;
+  display: grid;
+  place-items: center;
+  color: white;
+  overflow-x: hidden;
+  position: relative;
+}
+
+You can add a dark transparent overlay on top of the background image for better contrast
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5); /* Adjust to control darkness */
+  z-index: -1;
+}
+
+
+/* Background image with blur and color overlays */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: -3;
+  background: url('https://images.unsplash.com/photo-1707761918029-1295034aa31e?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170') no-repeat center center/cover fixed;
+  filter: brightness(0.45) saturate(1.1);
+  transition: filter 0.5s ease;
+}
+
+body::after {
+  content:"";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: -2;
+  background: linear-gradient(135deg, rgba(31, 58, 90, 0.508), rgba(80, 133, 219, 0.503));
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-radius: 2.5rem;
+  box-shadow: 0 30px 50px rgba(32, 53, 117, 0.25);
+  padding: 3rem 4rem;
+  max-width: 700px;
+  width: 95%;
+  color: #222;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 3rem;
+  grid-template-areas:
+    "header header"
+    "summary summary"
+    "piechart piechart"
+    "form list";
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUpSlide 0.5s ease forwards;
+}
+
+/* Typography and grid label areas */
+h2 {
+  grid-area: header;
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.75rem;
+  color: #1a2a6c;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 1rem;
+  letter-spacing: 1px;
+}
+
+.summary {
+  grid-area: summary;
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: #1c3879;
+  text-align: center;
+  letter-spacing: 0.8px;
+}
+
+.piechart {
+  grid-area: piechart;
+  justify-self: center;
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: 2.4rem;
+}
+
+.form {
+  grid-area: form;
+}
+
+.list {
+  grid-area: list;
+  overflow-y: auto;
+  max-height: 320px;
+  border-radius: 1.6rem;
+  padding: 1.3rem;
+  background: rgba(253, 253, 253, 0.3);
+  box-shadow: 0 4px 12px rgba(29, 112, 198, 0.18);
+  color: #111;
+  font-family: 'Open Sans', sans-serif;
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 800px) {
+  .container {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "summary"
+      "piechart"
+      "form"
+      "list";
+    padding: 2rem 2.4rem;
+  }
+  h2 {
+    font-size: 2.4rem;
+  }
+}
+
+/* Form controls styling */
+form input, form select {
+  border-radius: 1.3rem;
+  border: none;
+  padding: 0.95rem 1.15rem;
+  margin-bottom: 1.1rem;
+  font-size: 1.12rem;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: 'Open Sans', sans-serif;
+  color: #122344;
+  background: rgba(255,255,255,0.85);
+  transition: background-color 0.3s ease;
+}
+form input:focus, form select:focus {
+  outline: none;
+  background: white;
+  box-shadow: 0 0 12px #4a75e2;
+}
+
+button {
+  background: linear-gradient(135deg, #2754f0, #1c3879);
+  font-weight: 700;
+  border: none;
+  border-radius: 2rem;
+  padding: 0.85rem 2.4rem;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(39, 84, 240, 0.45);
+  transition: background 0.4s ease;
+  width: 100%;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.17rem;
+  color: #fdfdfd;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #3952db, #115fb3);
+  box-shadow: 0 10px 35px rgba(29, 67, 186, 0.8);
+}
+
+/* Transaction list */
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.92);
+  margin-bottom: 1.1rem;
+  padding: 1rem 1.3rem;
+  border-radius: 1.4rem;
+  box-shadow: 0 4px 18px rgba(154, 166, 202, 0.4);
+  color: #1c2331;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.income {
+  color: #28a745;
+  font-weight: 700;
+}
+
+.expense {
+  color: #e14c4c;
+  font-weight: 700;
+}
+
+/* Fade and slide up animation for container */
+@keyframes fadeUpSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
